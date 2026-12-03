@@ -21,6 +21,10 @@ enricopezzini-marketplace/
 │   │   ├── .claude-plugin/
 │   │   │   └── plugin.json        # manifest del plugin (nome: "llm-council")
 │   │   └── skills/llm-council/SKILL.md
+│   ├── agent-blast-radius/        # blast radius per agenti, con dialoghi utente↔agente rieseguiti
+│   │   ├── .claude-plugin/plugin.json
+│   │   ├── LICENSE, NOTICE.md     # derivata da pstack:blast-radius (MIT)
+│   │   └── skills/agent-blast-radius/{SKILL.md,references/dialogo.md}
 │   ├── skill-template/            # template da copiare per nuove skill/plugin
 │   │   ├── .claude-plugin/plugin.json
 │   │   └── skills/skill-template/SKILL.md
@@ -152,6 +156,19 @@ claude plugin install pstack@enricopezzini
 
 I modelli per ruolo si configurano una volta con `/pstack:setup-pstack` (sezione `pstack models`
 nelle istruzioni dell'agent). Dettagli e adattamenti in `plugins/pstack/NOTICE.md`.
+
+---
+
+## Plugin `agent-blast-radius`
+
+Versione di `/pstack:blast-radius` pensata per modifiche a **sistemi ad agenti** (prompt, tool, routing,
+memoria, modello, guardrail, eval). Per ogni finding consegna un dialogo utente↔agente realistico, rieseguito
+su base e head (N ripetizioni) e marcato `validato` o `ipotetico`: le battute dell'agente non si scrivono a mano.
+Si invoca come `/agent-blast-radius:agent-blast-radius`.
+
+```bash
+claude plugin install agent-blast-radius@enricopezzini
+```
 
 ---
 

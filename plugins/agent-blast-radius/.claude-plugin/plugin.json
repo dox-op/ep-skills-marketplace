@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin.json",
+  "name": "agent-blast-radius",
+  "displayName": "Enrico Pezzini — Agent Blast Radius",
+  "description": "Blast radius di modifiche a sistemi ad agenti, con per ogni finding un dialogo utente↔agente realistico rieseguito su base e head. Si invoca come /agent-blast-radius:agent-blast-radius.",
+  "author": {
+    "name": "Enrico Pezzini",
+    "email": "itenricopezzini@gmail.com"
+  },
+  "license": "MIT",
+  "keywords": [
+    "blast-radius",
+    "agents",
+    "review",
+    "verification"
+  ]
+}

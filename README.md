@@ -25,6 +25,10 @@ enricopezzini-marketplace/
 │   │   ├── .claude-plugin/plugin.json
 │   │   ├── LICENSE, NOTICE.md     # derivata da pstack:blast-radius (MIT)
 │   │   └── skills/agent-blast-radius/{SKILL.md,references/dialogo.md}
+│   ├── agent-interrogate/         # review avversaria multi-modello per agenti, dialoghi rieseguiti
+│   │   ├── .claude-plugin/plugin.json
+│   │   ├── LICENSE, NOTICE.md     # derivata da pstack:interrogate (MIT)
+│   │   └── skills/agent-interrogate/{SKILL.md,references/}
 │   ├── skill-template/            # template da copiare per nuove skill/plugin
 │   │   ├── .claude-plugin/plugin.json
 │   │   └── skills/skill-template/SKILL.md
@@ -168,6 +172,19 @@ Si invoca come `/agent-blast-radius:agent-blast-radius`.
 
 ```bash
 claude plugin install agent-blast-radius@enricopezzini
+```
+
+---
+
+## Plugin `agent-interrogate`
+
+Versione di `/pstack:interrogate` per modifiche a **sistemi ad agenti**. Reviewer su modelli diversi propongono
+per ogni finding un dialogo candidato; il lead lo riesegue su base e head (N ripetizioni) e solo allora vale
+come prova (`validato`), altrimenti resta `ipotetico`. Si invoca come `/agent-interrogate:agent-interrogate`
+(ha `disable-model-invocation`: costoso, parte solo su richiesta).
+
+```bash
+claude plugin install agent-interrogate@enricopezzini
 ```
 
 ---

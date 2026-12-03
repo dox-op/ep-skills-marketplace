@@ -39,6 +39,22 @@
       "license": "MIT"
     },
     {
+      "name": "agent-interrogate",
+      "source": "./plugins/agent-interrogate",
+      "description": "Review avversaria multi-modello di modifiche a sistemi ad agenti: ogni finding ha un dialogo utente↔agente reale, rieseguito su base e head. Si invoca come /agent-interrogate:agent-interrogate.",
+      "author": {
+        "name": "Enrico Pezzini",
+        "email": "itenricopezzini@gmail.com"
+      },
+      "keywords": [
+        "interrogate",
+        "agents",
+        "review",
+        "adversarial"
+      ],
+      "license": "MIT"
+    },
+    {
       "name": "skill-template",
       "source": "./plugins/skill-template",
       "description": "Template di partenza per una nuova skill. Si invoca come /skill-template:skill-template.",

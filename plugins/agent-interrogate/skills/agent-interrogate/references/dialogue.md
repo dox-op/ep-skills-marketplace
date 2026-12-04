@@ -77,6 +77,23 @@ Violated expectation: tools_called.args.status == "open"
 
 Agent replies are copied, at most shortened with `[...]` without changing their meaning. `✗` marks the violated `expect` entries.
 
+## 4b. Hypothetical block (when you cannot run it)
+
+Always show it. No agent replies, only what is true:
+
+```text
+Finding F2 — hypothetical  (not run: <concrete reason, e.g. no runner, side-effecting tools>)
+
+Preconditions: <state, versions>
+Turn 1
+  User [source: log:… | eval:… | written]: "<text>"
+  Expected on head: <tool called + args / format / content that must or must not appear>
+  Why: <mechanism, with file:line or prompt:section>
+Turn 2
+  ...
+To validate: <exact command or script, base and head, N ≥ 3>
+```
+
 ## 5. Mistakes to avoid
 
 - Writing the agent's reply "as it would probably come out". If you did not run it, it does not exist.

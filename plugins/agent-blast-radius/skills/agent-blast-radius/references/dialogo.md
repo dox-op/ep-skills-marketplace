@@ -82,6 +82,23 @@ Attesa violata: tool_chiamati.args.stato == "aperto"
 
 Le battute dell'agente sono copiate, al più accorciate con `[...]` senza cambiarne il senso; i `✗` rimandano alle `attesi` violate.
 
+## 4bis. Blocco `ipotetico` (quando non puoi eseguire)
+
+Mostralo sempre. Niente battute dell'agente: solo ciò che è vero.
+
+```text
+Finding F2 — ipotetico  (non eseguito: <motivo concreto, es. nessun runner, tool con effetti reali>)
+
+Precondizioni: <stato, versioni>
+Turno 1
+  Utente [fonte: log:… | eval:… | scritto]: "<testo>"
+  Atteso su head: <tool chiamato + argomenti / formato / contenuto che deve o non deve comparire>
+  Perché: <meccanismo, con file:line o prompt:sezione>
+Turno 2
+  ...
+Per validarlo: <comando o script esatto, base e head, N ≥ 3>
+```
+
 ## 5. Errori da non fare
 
 - Scrivere la risposta dell'agente "come probabilmente verrebbe". Se non l'hai eseguito, non esiste.

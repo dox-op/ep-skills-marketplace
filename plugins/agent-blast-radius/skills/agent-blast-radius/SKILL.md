@@ -1,6 +1,6 @@
 ---
 name: agent-blast-radius
-description: "Find what a change to an agent system (system prompt, tools/schemas, skills, routing/handoff, memory, model, guardrails, evals) breaks elsewhere, beyond the diff, and attach to every finding a realistic user↔agent dialogue that was actually replayed on base and head. Use for 'blast radius of X', 'what could this break in the agent', or reviewing a small agent diff you don't trust. GUARDRAILS: (1) Every example attached to a finding is an argument, not an illustration: the finding stands or falls on it, so it must be evidence. (2) Examples must be built from real material (real conversation logs, eval datasets, fixtures, tickets, recorded tool outputs) and every agent line must be copied from a real run with a run reference; never invented, paraphrased, polished or written 'as the agent would probably answer'. (3) Never pick or tweak turns until the bug fires; an example reverse-engineered to trigger the finding misstates its probability. (4) A dialogue that was not replayed is labeled 'hypothetical' and never counts as proof. (5) If the replay does not reproduce the problem, the finding is dropped to 'Cleared', not rescued with a better-sounding example. (6) Declare the source of every user turn and whether tool outputs were real, recorded or simulated."
+description: "Find what a change to an agent system (system prompt, tools/schemas, skills, routing/handoff, memory, model, guardrails, evals) breaks elsewhere, beyond the diff, and attach to EVERY finding a realistic user↔agent dialogue, replayed on base and head whenever it can be run. A finding without a dialogue block is incomplete output. Use for 'blast radius of X', 'what could this break in the agent', or reviewing a small agent diff you don't trust. GUARDRAILS: (1) Every example attached to a finding is an argument, not an illustration: the finding stands or falls on it, so it must be evidence. (2) Examples must be built from real material (real conversation logs, eval datasets, fixtures, tickets, recorded tool outputs) and every agent line must be copied from a real run with a run reference; never invented, paraphrased, polished or written 'as the agent would probably answer'. (3) Never pick or tweak turns until the bug fires; an example reverse-engineered to trigger the finding misstates its probability. (4) A dialogue that was not replayed is labeled 'hypothetical' and never counts as proof. (5) If the replay does not reproduce the problem, the finding is dropped to 'Cleared', not rescued with a better-sounding example. (6) Never omit the dialogue because a replay is impossible: show it as 'hypothetical' (real-material user turns, expected observable behavior per turn, and the exact replay command), without writing any agent reply. Try the cheapest replay first. (7) Declare the source of every user turn and whether tool outputs were real, recorded or simulated."
 ---
 
 # Agent blast radius
@@ -19,7 +19,18 @@ Un writeup che suona giusto non vale nulla: è convincente sia vero sia falso. E
 - Se non riesci a eseguire, il dialogo è `ipotetico` e lo dichiari in testa. Non si presenta mai come evidenza.
 - Non inventare caller, tool, campi o battute di un utente "tipo".
 
-### Scala di certezza (per ogni fatto da cui dipende la sicurezza)
+### Mai un finding senza dialogo
+
+Ogni finding ha un blocco dialogo. **Omettere il dialogo è l'errore peggiore**: la regola "non inventare" non significa "non mostrare nulla", significa "non fingere di aver eseguito". Scala di degradazione, dall'alto:
+
+1. **Eseguito** (`validato`): replay reale su base e head, turni utente + battute reali dell'agente.
+2. **Eseguito in parte**: replay possibile solo su head, o con tool registrati/simulati; dichiaralo.
+3. **Ipotetico**: non puoi eseguire. Mostra comunque il blocco con: turni **utente** (da materiale reale: log, eval, fixture, ticket, esempi nel repo; se li scrivi tu, `scritto`), per ogni turno il **comportamento osservabile atteso** sulla versione modificata e il meccanismo, e il **comando o script esatto** per rieseguirlo. **Nessuna battuta dell'agente scritta come se fosse accaduta.**
+4. Se non hai neppure materiale reale su cui basarti, scrivi i turni utente come `scritto`, dillo, e abbassa la fiducia del finding.
+
+Prima di scendere al punto 3, **prova davvero** il replay più economico: eval runner o CLI del progetto, modalità headless del runtime, script minimo con prompt e schemi presi da `git show <ref>:<path>`. Scendere senza aver provato è un errore.
+
+## Scala di certezza (per ogni fatto da cui dipende la sicurezza)
 
 1. Lo dici tu. Nulla.
 2. Punti alla riga: `file:line` reale, o sorgente della libreria/runtime.
@@ -71,7 +82,7 @@ Scrivi in italiano, semplice, senza riempitivo; togli ogni dato privato (nomi, e
    - **come si rompe** e **chi/cosa ne soffre**
    - **probabilità** e **costo**, con la ragione
    - **stato di validazione**: `validato-riproduce k/N` · `ipotetico` (+ perché non eseguito)
-   - **dialogo** nel formato di `references/dialogo.md`: precondizioni, turni utente↔agente, comportamento atteso, comportamento osservato su base e su head, riferimento al run
+   - **dialogo (obbligatorio)** nel formato di `references/dialogo.md`: precondizioni, turni utente↔agente, comportamento atteso, comportamento osservato su base e su head, riferimento al run
    - **come verificare prima del merge**: il test o lo script più economico
 4. **Liberi.** Cosa hai controllato e perché va bene, compresi i dialoghi che non hanno riprodotto il problema (con k/N).
 5. **Prima del merge.** Il minimo di test/replay che prende il bug vero, con gli script scritti.

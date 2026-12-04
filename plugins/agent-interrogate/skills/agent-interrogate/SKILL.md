@@ -1,6 +1,6 @@
 ---
 name: agent-interrogate
-description: "Adversarial multi-model review of a change to an agent system (system prompt, tools/schemas, skills, routing/handoff, memory, model, guardrails, evals): independent reviewers challenge it, and every finding in the verdict carries a realistic user↔agent dialogue that was actually replayed. Use for 'interrogate this agent change', 'adversarial review of the prompt/tools', 'tear this agent apart', 'find blind spots in this agent'. GUARDRAILS: (1) Every example attached to a finding is an argument, not an illustration: the finding stands or falls on it, so it must be evidence. (2) Examples must be built from real material (real conversation logs, eval datasets, fixtures, tickets, recorded tool outputs) and every agent line must be copied from a real run with a run reference; never invented, paraphrased, polished or written 'as the agent would probably answer'. (3) Reviewers only propose candidate dialogues; a candidate counts as evidence only after the lead replayed it on base and head. A reviewer's imagined agent reply is never evidence. (4) Never pick or tweak turns until the bug fires; an example reverse-engineered to trigger the finding misstates its probability. (5) A dialogue that was not replayed is labeled 'hypothetical' and never counts as proof. (6) If the replay does not reproduce the problem, the finding is Dismissed with its k/N, not rescued with a better-sounding example. (7) Declare the source of every user turn and whether tool outputs were real, recorded or simulated."
+description: "Adversarial multi-model review of a change to an agent system (system prompt, tools/schemas, skills, routing/handoff, memory, model, guardrails, evals): independent reviewers challenge it, and every finding in the verdict carries a realistic user↔agent dialogue, replayed whenever it can be run. A finding without a dialogue block is incomplete output. Use for 'interrogate this agent change', 'adversarial review of the prompt/tools', 'tear this agent apart', 'find blind spots in this agent'. GUARDRAILS: (1) Every example attached to a finding is an argument, not an illustration: the finding stands or falls on it, so it must be evidence. (2) Examples must be built from real material (real conversation logs, eval datasets, fixtures, tickets, recorded tool outputs) and every agent line must be copied from a real run with a run reference; never invented, paraphrased, polished or written 'as the agent would probably answer'. (3) Reviewers only propose candidate dialogues; a candidate counts as evidence only after the lead replayed it on base and head. A reviewer's imagined agent reply is never evidence. (4) Never pick or tweak turns until the bug fires; an example reverse-engineered to trigger the finding misstates its probability. (5) A dialogue that was not replayed is labeled 'hypothetical' and never counts as proof. (6) If the replay does not reproduce the problem, the finding is Dismissed with its k/N, not rescued with a better-sounding example. (7) Never omit the dialogue because a replay is impossible: show it as 'hypothetical' (real-material user turns, expected observable behavior per turn, and the exact replay command), without writing any agent reply. Try the cheapest replay first. (8) Declare the source of every user turn and whether tool outputs were real, recorded or simulated."
 disable-model-invocation: true
 ---
 
@@ -18,6 +18,17 @@ An example attached to a finding is an argument. If the example is made up, the 
 - Only the **lead** (you) replays dialogues, because replaying runs the agent and may touch tools. Follow `references/dialogue.md`.
 - A candidate becomes evidence only after a replay on base and head, N ≥ 3 each. Every agent line shown to the user is copied from a real run, with a run reference.
 - Never edit a candidate until it "works". If you change turns, state why (for example a closer real log) and replay from scratch.
+
+## Never a finding without a dialogue
+
+Every finding in Act on, Consider and Noted shows a dialogue block. Omitting it is the worst failure: "never invent" means "never pretend it ran", not "show nothing". Degrade in this order:
+
+1. **Replayed** (`reproduced` / `not reproduced`): real runs on base and head.
+2. **Partially replayed**: head only, or with recorded/simulated tools; say so.
+3. **Hypothetical**: cannot be run. Still show the block: user turns from real material (or `written`), the expected observable behavior per turn and the mechanism, and the exact command to replay it. No agent reply written as if it happened.
+4. No real material at all: user turns are `written`, declared, and confidence drops.
+
+Try the cheapest replay (project eval runner or CLI, runtime headless mode, minimal script with prompts from `git show <ref>:<path>`) before settling for 3. Settling without trying is an error.
 
 ## Step 1, Scope
 

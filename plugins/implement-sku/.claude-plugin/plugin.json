@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin.json",
+  "name": "implement-sku",
+  "displayName": "Enrico Pezzini — Implement SKU",
+  "description": "Assistente di delivery per flex-gym: propone fino a 3 voci dal BACKLOG.md, esegue quella scelta con nWave e apre la PR. Si invoca come /implement-sku:implement-sku.",
+  "author": {
+    "name": "Enrico Pezzini",
+    "email": "itenricopezzini@gmail.com"
+  },
+  "license": "MIT",
+  "keywords": [
+    "backlog",
+    "delivery",
+    "nwave"
+  ]
+}

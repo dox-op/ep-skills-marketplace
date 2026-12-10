@@ -29,6 +29,9 @@ enricopezzini-marketplace/
 │   │   ├── .claude-plugin/plugin.json
 │   │   ├── LICENSE, NOTICE.md     # derivata da pstack:interrogate (MIT)
 │   │   └── skills/agent-interrogate/{SKILL.md,references/}
+│   ├── implement-sku/             # assistente di delivery flex-gym (BACKLOG → nWave → PR)
+│   │   ├── .claude-plugin/plugin.json
+│   │   └── skills/implement-sku/SKILL.md
 │   ├── skill-template/            # template da copiare per nuove skill/plugin
 │   │   ├── .claude-plugin/plugin.json
 │   │   └── skills/skill-template/SKILL.md

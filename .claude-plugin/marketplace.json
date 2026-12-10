@@ -114,6 +114,21 @@
         "review"
       ],
       "license": "Apache-2.0"
+    },
+    {
+      "name": "implement-sku",
+      "source": "./plugins/implement-sku",
+      "description": "Assistente di delivery per flex-gym: propone fino a 3 voci dal BACKLOG.md, esegue quella scelta con nWave e apre la PR. Si invoca come /implement-sku:implement-sku.",
+      "author": {
+        "name": "Enrico Pezzini",
+        "email": "itenricopezzini@gmail.com"
+      },
+      "keywords": [
+        "backlog",
+        "delivery",
+        "nwave"
+      ],
+      "license": "MIT"
     }
   ]
 }

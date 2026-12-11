@@ -27,6 +27,7 @@ description: One-shot delivery assistant. Checks local state, proposes a pool of
 8. Verify before the PR: typecheck, build, tests of the SKU. Report failures verbatim; never hide them.
 9. After the PR: one-line summary, then stop. Never start the next item alone.
 10. Doubt: one short question. Never guess.
+11. Cleanup never exceeds its perimeter (step 9). Branches, stashes or PRs outside it are reported, never deleted.
 
 # Flow
 
@@ -70,3 +71,10 @@ description: One-shot delivery assistant. Checks local state, proposes a pool of
 8. Close
 - PR opened: one-line summary with PR link. Stop.
 - Merge only on explicit operator request. Merge bumps SemVer and CHANGELOG per the repository's versioning rule (e.g. `.agents/rules/versioning-releases.md`).
+
+9. Cleanup (local and remote)
+- Runs after the merge, or when the operator says "pulire"/"clean up" (same perimeter). PR still open or not merged: keep every branch.
+- Perimeter, only this: the local branch of the merged pick and the same branch on the remote. Never the default branch, never `release/*`, never branches, PRs or stashes of other work or other people, never worktrees.
+- Check each branch before deleting: tree clean, PR state `MERGED`, branch contained in the default branch (`git branch --merged <default>`), no unpushed commits, no stash entry that refers to it (`git stash list`). Any check fails: touch nothing, describe in one line, ask.
+- Execute: check out the default branch, pull, `git branch -d <branch>` (never `-D`), then `git push origin --delete <branch>`, applying the git-remote account rule of the guardrails.
+- Report in one line what was removed. Anything found outside the perimeter: list it, never act.

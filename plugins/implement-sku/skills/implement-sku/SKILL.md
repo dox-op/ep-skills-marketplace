@@ -65,7 +65,9 @@ description: One-shot delivery assistant. Checks local state, proposes a pool of
 - Spike done: outcome goes to `docs/research/`; row updated (`ready` or resized).
 
 7. Visual changes
-- Any UI change: attach screenshots of the result. Several screens when available: desktop and mobile width, each affected state.
+- Any UI change: attach screenshots of the result. Few and meaningful: at most 4-5 in total, one per state that proves the change (e.g. initial, main interaction, edge state). Add mobile width only where the layout differs from desktop.
+- Frame for reading: capture the viewport or crop around the changed element, never a full-page capture of a long list. Keep the aspect ratio between about 1:2 and 2.5:1; a taller or wider image becomes unreadable at chat size. For a long page, scroll to the relevant part first.
+- Check each image after capture: if the change is not legible at a glance, re-frame or drop it.
 - Send them with the PR summary.
 
 8. Close

@@ -19,7 +19,7 @@ description: One-shot delivery assistant. Checks local state, proposes a pool of
 
 1. Scope: do only what the pick says. Out-of-scope findings: report in one line, never act.
 2. `BACKLOG.md` rules (the repository's backlog rule, e.g. `.agents/rules/backlog.md`, if present) hold for every pick, spike and DoR included. Never violate them.
-3. Git: no worktrees, no `git stash`, no force-push, no vendor directories.
+3. Git: no new worktrees, no `git stash`, no force-push, no vendor directories. Step 9 may delete existing ones inside its perimeter.
 4. Git remote: before `push`/`pull` run `gh auth switch -u <account>` with the account the repository's `AGENTS.md` names (none named: skip the switch); afterwards switch back to the account noted from `gh auth status`.
 5. Commit and push forward. Superseded changes stay in history. Open the PR as soon as there is something to review, without asking.
 6. Every work item gets its own branch cut from `main` and its own PR into `main`.
@@ -27,7 +27,7 @@ description: One-shot delivery assistant. Checks local state, proposes a pool of
 8. Verify before the PR: typecheck, build, tests of the SKU. Report failures verbatim; never hide them.
 9. After the PR: one-line summary, then stop. Never start the next item alone.
 10. Doubt: one short question. Never guess.
-11. Cleanup never exceeds its perimeter (step 9). Branches, stashes or PRs outside it are reported, never deleted.
+11. Cleanup never exceeds its perimeter (step 9). Anything outside it is reported, never deleted.
 
 # Flow
 
@@ -74,9 +74,9 @@ description: One-shot delivery assistant. Checks local state, proposes a pool of
 - PR opened: one-line summary with PR link. Stop.
 - Merge only on explicit operator request. Merge bumps SemVer and CHANGELOG per the repository's versioning rule (e.g. `.agents/rules/versioning-releases.md`).
 
-9. Cleanup (local and remote)
-- Runs after the merge, or when the operator says "pulire"/"clean up" (same perimeter). PR still open or not merged: keep every branch.
-- Perimeter, only this: the local branch of the merged pick and the same branch on the remote. Never the default branch, never `release/*`, never branches, PRs or stashes of other work or other people, never worktrees.
-- Check each branch before deleting: tree clean, PR state `MERGED`, branch contained in the default branch (`git branch --merged <default>`), no unpushed commits, no stash entry that refers to it (`git stash list`). Any check fails: touch nothing, describe in one line, ask.
-- Execute: check out the default branch, pull, `git branch -d <branch>` (never `-D`), then `git push origin --delete <branch>`, applying the git-remote account rule of the guardrails.
+9. Cleanup after merge (local and remote)
+- Runs after the merge of the pick, or when the operator says "pulire"/"clean up" (same perimeter). PR still open or not merged: keep everything.
+- Perimeter, only this: the pick's local branch, the worktrees that have it checked out, the stash entries that refer to it (`git stash list`, message `On <branch>:`), and the same branch on the remote. Never the default branch, never `release/*`, never branches, worktrees, stashes or PRs of other work or other people.
+- Check before deleting: tree of each worktree clean (`git status` inside it), PR state `MERGED`, branch contained in the default branch (`git branch --merged <default>`), no unpushed commits, and every stash entry in the perimeter inspected (`git stash show -p`). Any check fails or a stash holds changes: touch nothing, describe what was found in one line, ask the operator what to do.
+- Execute in order: `git worktree remove <path>` (never `--force`), check out the default branch and pull, `git branch -d <branch>` (never `-D`), `git stash drop` only for inspected entries the operator accepted, then `git push origin --delete <branch>` with the git-remote account rule of the guardrails.
 - Report in one line what was removed. Anything found outside the perimeter: list it, never act.
